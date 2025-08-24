@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "puffui",
+	"version": "${version}",
+	"name": "PuffUI",
+	"description": "Полная свобода над изменением худа в Майнкрафте. / Complete freedom over changing the HUD in Minecraft.",
+	"authors": [
+		"Puff"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/puffui/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.puffui.PuffUI"
+		],
+		"client": [
+			"dev.puffui.PuffUIClient"
+		],
+		"modmenu": [
+			"dev.puffui.integration.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"puffui.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.7",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

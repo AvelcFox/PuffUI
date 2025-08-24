@@ -1,7 +1,6 @@
 package dev.puffui;
 
 import dev.puffui.hud.HudManager;
-import dev.puffui.hud.element.HotbarElement;
 import dev.puffui.theme.ThemeManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -17,9 +16,10 @@ public class PuffUIClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		THEME_MANAGER.discoverThemes();
 
-		// Register default elements
-		HUD_MANAGER.register(new HotbarElement());
-		// We will register more elements (health, armor, etc.) here later.
+		// Load modules and register their elements
+		net.fabricmc.loader.api.FabricLoader.getInstance().getEntrypoints("puffui", dev.puffui.api.PuffUIModule.class).forEach(module -> {
+			module.registerElements(HUD_MANAGER);
+		});
 
 		// Register our render callback
 		HudRenderCallback.EVENT.register(this::onHudRender);

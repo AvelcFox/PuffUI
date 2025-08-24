@@ -1,4 +1,4 @@
-package dev.puffui.hud;
+package dev.puffui.api.element;
 
 public enum Anchor {
     TOP_LEFT,

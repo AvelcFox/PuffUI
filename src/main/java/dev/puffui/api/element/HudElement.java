@@ -1,4 +1,4 @@
-package dev.puffui.hud;
+package dev.puffui.api.element;
 
 import net.minecraft.client.gui.DrawContext;
 
@@ -24,7 +24,6 @@ public abstract class HudElement {
     public abstract int getWidth();
     public abstract int getHeight();
 
-    // This method will be called by the HudManager to get the final render position
     public int getX(int screenWidth) {
         return switch (anchor) {
             case TOP_LEFT, CENTER_LEFT, BOTTOM_LEFT -> offsetX;
@@ -53,12 +52,12 @@ public abstract class HudElement {
         this.offsetX = offsetX;
     }
 
-    public void setOffsetY(int offsetY) {
-        this.offsetY = offsetY;
-    }
-
     public int getOffsetY() {
         return offsetY;
+    }
+
+    public void setOffsetY(int offsetY) {
+        this.offsetY = offsetY;
     }
 
     public float getScale() {

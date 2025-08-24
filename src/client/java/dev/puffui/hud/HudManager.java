@@ -7,9 +7,13 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class HudManager {
+import dev.puffui.api.HudRegistry;
+import dev.puffui.api.element.HudElement;
+
+public class HudManager implements HudRegistry {
     private final Map<String, HudElement> elements = new LinkedHashMap<>();
 
+    @Override
     public void register(HudElement element) {
         elements.put(element.getId(), element);
     }

@@ -22,7 +22,6 @@
 			"dev.puffui.integration.ModMenuIntegration"
 		],
 		"puffui": [
-			"dev.puffui.PuffUI",
 			"dev.puffui.PuffUIClientModule"
 		]
 	},

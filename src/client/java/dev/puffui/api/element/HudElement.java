@@ -65,6 +65,10 @@ public abstract class HudElement {
         this.offsetY = offsetY;
     }
 
+    public void setAnchor(Anchor anchor) {
+        this.anchor = anchor;
+    }
+
     public float getScale() {
         return scale;
     }

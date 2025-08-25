@@ -21,5 +21,11 @@ public class PuffUIClientModule implements PuffUIModule {
         dev.puffui.hud.element.CoordinatesElement coords = new dev.puffui.hud.element.CoordinatesElement();
         coords.setAnimation(new dev.puffui.animation.SlideInAnimation(500, -100, 0, 0, 0));
         registry.register(coords);
+
+        dev.puffui.hud.element.ArmorBarElement armorBar = new dev.puffui.hud.element.ArmorBarElement();
+        registry.register(armorBar);
+        for (dev.puffui.hud.element.ArmorIconElement icon : armorBar.getArmorIconElements()) {
+            registry.register(icon);
+        }
     }
 }

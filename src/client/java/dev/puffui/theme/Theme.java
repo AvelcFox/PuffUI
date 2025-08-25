@@ -3,13 +3,17 @@ package dev.puffui.theme;
 import java.nio.file.Path;
 import java.util.Objects;
 
+import dev.puffui.config.ThemeConfig;
+
 public final class Theme {
     private final String name;
     private final Path path;
+    private final ThemeConfig config;
 
     public Theme(String name, Path path) {
         this.name = name;
         this.path = path;
+        this.config = ThemeConfig.load(path);
     }
 
     public String getName() {
@@ -18,6 +22,10 @@ public final class Theme {
 
     public Path getPath() {
         return path;
+    }
+
+    public ThemeConfig getConfig() {
+        return config;
     }
 
     @Override

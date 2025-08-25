@@ -20,8 +20,11 @@ public class HealthBarElement extends HudElement {
 
     @Override
     public void render(DrawContext context) {
-        // This element itself doesn't render. It manages the heart elements.
-        // We need to update the children's state.
+        // This element itself doesn't render. It only manages its children.
+    }
+
+    @Override
+    public void update() {
         updateHeartStates();
     }
 
@@ -29,8 +32,26 @@ public class HealthBarElement extends HudElement {
         PlayerEntity player = MinecraftClient.getInstance().player;
         if (player == null) return;
 
-        // Complex logic to determine each heart's state will go here.
-        // For now, this is just a placeholder.
+        float health = player.getHealth();
+        int absorption = Math.round(player.getAbsorptionAmount());
+
+        boolean isHardcore = player.getWorld().getLevelProperties().isHardcore();
+
+        for (int i = 0; i < hearts.size(); i++) {
+            HeartElement heart = hearts.get(i);
+            int heartValue = i * 2 + 1;
+
+            HeartElement.HeartType type = HeartElement.HeartType.EMPTY;
+
+            if (health >= heartValue + 1) {
+                type = HeartElement.HeartType.FULL;
+            } else if (health >= heartValue) {
+                type = HeartElement.HeartType.HALF;
+            }
+
+            // This doesn't handle absorption hearts yet, but it's a start.
+            heart.update(type, isHardcore, false, false);
+        }
     }
 
     public List<HeartElement> getHeartElements() {

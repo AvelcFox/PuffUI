@@ -28,11 +28,25 @@ public class HeartElement extends HudElement {
         this.isWithered = isWithered;
     }
 
+    private static final net.minecraft.util.Identifier ICONS = new net.minecraft.util.Identifier("minecraft", "textures/gui/icons.png");
+
     @Override
     public void render(DrawContext context) {
-        // Placeholder rendering
-        String text = "Heart: " + type.name();
-        context.drawTextWithShadow(MinecraftClient.getInstance().textRenderer, text, 0, 0, 0xFFFFFF);
+        if (this.type == HeartType.EMPTY) {
+            return; // Don't render empty hearts
+        }
+
+        int u = 52; // U-coordinate for full heart
+        if (this.type == HeartType.HALF) {
+            u = 61; // U-coordinate for half heart
+        }
+
+        int v = 0; // V-coordinate for normal hearts
+        if (isHardcore) {
+            v = 45;
+        }
+
+        context.drawTexture(ICONS, 0, 0, u, v, 9, 9);
     }
 
     @Override

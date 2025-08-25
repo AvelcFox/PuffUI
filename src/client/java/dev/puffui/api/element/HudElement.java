@@ -20,6 +20,10 @@ public abstract class HudElement {
         this.enabled = true;
     }
 
+    public void update() {
+        // Can be overridden by subclasses
+    }
+
     public abstract void render(DrawContext context);
 
     public abstract int getWidth();

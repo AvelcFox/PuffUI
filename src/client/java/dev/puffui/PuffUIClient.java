@@ -34,6 +34,7 @@ public class PuffUIClient implements ClientModInitializer {
 			MinecraftClient client = MinecraftClient.getInstance();
 			drawContext.drawTextWithShadow(client.textRenderer, "PuffUI: Mod is active. No theme loaded.", 10, 10, 0xFFFFFF);
 		} else {
+			HUD_MANAGER.updateAll();
 			HUD_MANAGER.renderAll(drawContext);
 		}
 	}

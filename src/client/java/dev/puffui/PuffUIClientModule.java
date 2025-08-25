@@ -13,8 +13,7 @@ public class PuffUIClientModule implements PuffUIModule {
         }
 
         dev.puffui.hud.element.HealthBarElement healthBar = new dev.puffui.hud.element.HealthBarElement();
-        // We don't register the healthBar itself, as it doesn't render.
-        // Instead, we register its children.
+        registry.register(healthBar); // Register the manager so its update() method is called
         for (dev.puffui.hud.element.HeartElement heart : healthBar.getHeartElements()) {
             registry.register(heart);
         }

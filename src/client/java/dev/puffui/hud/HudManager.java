@@ -26,6 +26,12 @@ public class HudManager implements HudRegistry {
         return Collections.unmodifiableCollection(elements.values());
     }
 
+    public void updateAll() {
+        for (HudElement element : elements.values()) {
+            element.update();
+        }
+    }
+
     public void renderAll(DrawContext context) {
         int screenWidth = context.getScaledWindowWidth();
         int screenHeight = context.getScaledWindowHeight();

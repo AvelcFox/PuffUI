@@ -1,7 +1,7 @@
 package dev.puffui.screen;
 
 import dev.puffui.PuffUIClient;
-import dev.puffui.hud.HudElement;
+import dev.puffui.api.element.HudElement;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;

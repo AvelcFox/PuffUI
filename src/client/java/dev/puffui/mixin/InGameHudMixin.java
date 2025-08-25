@@ -18,28 +18,9 @@ public class InGameHudMixin {
         ci.cancel();
     }
 
-    // We can add more injections here to cancel other elements like health, hunger, armor, etc.
-    // For example, to cancel the health bar:
-    @Inject(method = "renderHealthBar", at = @At("HEAD"), cancellable = true)
-    private void onRenderHealthBar(DrawContext context, CallbackInfo ci) {
-        ci.cancel();
-    }
-
-    // To cancel the armor bar:
-    @Inject(method = "renderArmor", at = @At("HEAD"), cancellable = true)
-    private void onRenderArmor(DrawContext context, CallbackInfo ci) {
-        ci.cancel();
-    }
-
-    // To cancel the food bar:
-    @Inject(method = "renderFood", at = @At("HEAD"), cancellable = true)
-    private void onRenderFood(DrawContext context, CallbackInfo ci) {
-        ci.cancel();
-    }
-
-    // To cancel the air bar:
-    @Inject(method = "renderAir", at = @At("HEAD"), cancellable = true)
-    private void onRenderAir(DrawContext context, CallbackInfo ci) {
+    // This injection cancels the rendering of health, armor, food, and air bars all at once.
+    @Inject(method = "renderStatusBars", at = @At("HEAD"), cancellable = true)
+    private void onRenderStatusBars(DrawContext context, CallbackInfo ci) {
         ci.cancel();
     }
 

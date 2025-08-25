@@ -3,30 +3,38 @@ package dev.puffui.mixin;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.Overwrite;
 
 @Mixin(InGameHud.class)
 public class InGameHudMixin {
 
-    // This mixin will cancel the rendering of the hotbar.
-    @Inject(method = "renderHotbar", at = @At("HEAD"), cancellable = true)
-    private void onRenderHotbar(float tickDelta, DrawContext context, CallbackInfo ci) {
-        // Here we will later add our own hotbar rendering logic.
-        // For now, we just cancel the original.
-        ci.cancel();
+    /**
+     * @author Jules
+     * @reason Completely replaces the vanilla hotbar rendering with nothing,
+     * so we can render our own.
+     */
+    @Overwrite
+    private void renderHotbar(float tickDelta, DrawContext context) {
+        // Do nothing
     }
 
-    // This injection cancels the rendering of health, armor, food, and air bars all at once.
-    @Inject(method = "renderStatusBars", at = @At("HEAD"), cancellable = true)
-    private void onRenderStatusBars(DrawContext context, CallbackInfo ci) {
-        ci.cancel();
+    /**
+     * @author Jules
+     * @reason Completely replaces the vanilla status bars rendering (health, armor, food, air)
+     * with nothing, so we can render our own.
+     */
+    @Overwrite
+    private void renderStatusBars(DrawContext context) {
+        // Do nothing
     }
 
-    // To cancel the experience bar:
-    @Inject(method = "renderExperienceBar", at = @At("HEAD"), cancellable = true)
-    private void onRenderExperienceBar(DrawContext context, int x, CallbackInfo ci) {
-        ci.cancel();
+    /**
+     * @author Jules
+     * @reason Completely replaces the vanilla experience bar rendering with nothing,
+     * so we can render our own.
+     */
+    @Overwrite
+    public void renderExperienceBar(DrawContext context, int x) {
+        // Do nothing
     }
 }

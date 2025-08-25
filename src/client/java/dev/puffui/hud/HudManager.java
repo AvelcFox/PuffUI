@@ -40,7 +40,7 @@ public class HudManager implements HudRegistry {
 
                 // Apply transformations
                 float animX = 0, animY = 0;
-                if (element.animation instanceof dev.puffui.animation.SlideInAnimation slide) {
+                if (element.getAnimation() instanceof dev.puffui.animation.SlideInAnimation slide) {
                     animX = slide.getXOffset();
                     animY = slide.getYOffset();
                 }
@@ -48,8 +48,8 @@ public class HudManager implements HudRegistry {
                 context.getMatrices().translate(x + animX, y + animY, 0);
                 context.getMatrices().scale(element.getScale(), element.getScale(), 1.0f);
 
-                if (element.animation != null) {
-                    element.animation.apply(context);
+                if (element.getAnimation() != null) {
+                    element.getAnimation().apply(context);
                 }
 
                 element.render(context);

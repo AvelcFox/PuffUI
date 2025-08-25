@@ -83,4 +83,8 @@ public abstract class HudElement {
             this.animation.start();
         }
     }
+
+    public dev.puffui.animation.Animation getAnimation() {
+        return animation;
+    }
 }

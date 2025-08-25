@@ -9,6 +9,7 @@ public abstract class HudElement {
     protected int offsetY;
     protected float scale;
     protected boolean enabled;
+    protected dev.puffui.animation.Animation animation;
 
     public HudElement(String id) {
         this.id = id;
@@ -74,5 +75,12 @@ public abstract class HudElement {
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
+    }
+
+    public void setAnimation(dev.puffui.animation.Animation animation) {
+        this.animation = animation;
+        if (this.animation != null) {
+            this.animation.start();
+        }
     }
 }

@@ -39,8 +39,18 @@ public class HudManager implements HudRegistry {
                 int y = element.getY(screenHeight);
 
                 // Apply transformations
-                context.getMatrices().translate(x, y, 0);
+                float animX = 0, animY = 0;
+                if (element.animation instanceof dev.puffui.animation.SlideInAnimation slide) {
+                    animX = slide.getXOffset();
+                    animY = slide.getYOffset();
+                }
+
+                context.getMatrices().translate(x + animX, y + animY, 0);
                 context.getMatrices().scale(element.getScale(), element.getScale(), 1.0f);
+
+                if (element.animation != null) {
+                    element.animation.apply(context);
+                }
 
                 element.render(context);
 
